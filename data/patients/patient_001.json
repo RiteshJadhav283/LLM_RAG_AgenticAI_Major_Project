@@ -1,0 +1,56 @@
+{
+  "synthetic": true,
+  "patient_id": "patient_001",
+  "name": "Demo Patient One",
+  "age": 58,
+  "encounter_id": "encounter_001",
+  "handoff_at": "2026-12-11T20:00:00+05:30",
+  "admission_reason": "Fever and cough under evaluation",
+  "allergies": [],
+  "allergy_status": "Unknown; requires verification",
+  "labs": [
+    {
+      "id": "lab_001",
+      "test": "White blood cell count",
+      "value": 14.2,
+      "unit": "10^9/L",
+      "reference_range": { "low": 4.0, "high": 11.0 },
+      "reported_flag": "high",
+      "collected_at": "2026-12-11T16:00:00+05:30"
+    }
+  ],
+  "medications": [
+    {
+      "id": "medication_001",
+      "name": "Medication A (fictional)",
+      "status": "active",
+      "last_administered_at": "2026-12-11T18:00:00+05:30"
+    }
+  ],
+  "vitals": [
+    {
+      "id": "vitals_001",
+      "recorded_at": "2026-12-11T16:00:00+05:30",
+      "temperature_c": 38.1,
+      "heart_rate_bpm": 96,
+      "oxygen_saturation_percent": 96,
+      "oxygen_support": "Room air"
+    },
+    {
+      "id": "vitals_002",
+      "recorded_at": "2026-12-11T19:00:00+05:30",
+      "temperature_c": 38.7,
+      "heart_rate_bpm": 108,
+      "oxygen_saturation_percent": 92,
+      "oxygen_support": "Room air"
+    }
+  ],
+  "pending_orders": [
+    {
+      "id": "order_001",
+      "description": "Chest X-ray report",
+      "status": "pending",
+      "ordered_at": "2026-12-11T17:00:00+05:30"
+    }
+  ]
+}

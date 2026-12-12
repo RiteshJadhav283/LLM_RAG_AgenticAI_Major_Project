@@ -1,0 +1,9 @@
+SYNTHETIC EDUCATIONAL RECORD — all details are fictional.
+Note ID: note_014
+Patient ID: patient_014
+Encounter ID: encounter_014
+Author/source: Synthetic care team / progress note
+Recorded at: 2026-12-11T19:15:00+05:30
+
+Admission context: Thrombocytopenia. Repeat blood count remains pending. Allergy history requires verification.
+This note does not establish a diagnosis or recommend treatment.

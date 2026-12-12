@@ -1,0 +1,9 @@
+SYNTHETIC EDUCATIONAL RECORD — all details are fictional.
+Note ID: note_015
+Patient ID: patient_015
+Encounter ID: encounter_015
+Author/source: Synthetic care team / progress note
+Recorded at: 2026-12-11T19:15:00+05:30
+
+Admission context: Dehydration and conflicting observations. Earlier vital signs are stale; a later note reports ongoing thirst while structured observations indicate improvement. Repeat renal panel remains pending. Allergy history requires verification.
+This note does not establish a diagnosis or recommend treatment.

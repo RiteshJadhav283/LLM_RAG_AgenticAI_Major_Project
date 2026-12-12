@@ -1,0 +1,9 @@
+SYNTHETIC EDUCATIONAL RECORD — all details are fictional.
+Note ID: note_005
+Patient ID: patient_005
+Encounter ID: encounter_005
+Author/source: Synthetic care team / progress note
+Recorded at: 2026-12-11T19:15:00+05:30
+
+Admission context: Acute kidney injury. Renal ultrasound report remains pending. Allergy history requires verification.
+This note does not establish a diagnosis or recommend treatment.

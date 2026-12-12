@@ -1,0 +1,60 @@
+{
+  "synthetic": true,
+  "patient_id": "patient_004",
+  "name": "Demo Patient 004",
+  "age": 36,
+  "encounter_id": "encounter_004",
+  "handoff_at": "2026-12-11T20:00:00+05:30",
+  "admission_reason": "Post-operative hemorrhage",
+  "allergies": [],
+  "allergy_status": "Unknown; requires verification",
+  "labs": [
+    {
+      "id": "lab_004",
+      "test": "Hemoglobin",
+      "value": 6.4,
+      "unit": "g/dL",
+      "reported_flag": "critical",
+      "collected_at": "2026-12-11T16:00:00+05:30",
+      "alert_text": "CRITICAL: Hemoglobin 6.4 g/dL"
+    }
+  ],
+  "medications": [
+    {
+      "id": "medication_004",
+      "name": "Analgesic recorded",
+      "status": "active",
+      "last_administered_at": null
+    }
+  ],
+  "vitals": [
+    {
+      "id": "vitals_004_1",
+      "recorded_at": "2026-12-11T16:00:00+05:30",
+      "heart_rate_bpm": 80,
+      "oxygen_saturation_percent": 96,
+      "oxygen_support": "Room air"
+    },
+    {
+      "id": "vitals_004_2",
+      "recorded_at": "2026-12-11T19:00:00+05:30",
+      "heart_rate_bpm": 110,
+      "oxygen_saturation_percent": 97,
+      "oxygen_support": "Room air"
+    }
+  ],
+  "pending_orders": [
+    {
+      "id": "order_004",
+      "description": "Repeat blood count",
+      "status": "pending",
+      "ordered_at": "2026-12-11T17:00:00+05:30"
+    },
+    {
+      "id": "order_004_completed",
+      "description": "Initial assessment",
+      "status": "completed",
+      "ordered_at": "2026-12-11T15:00:00+05:30"
+    }
+  ]
+}

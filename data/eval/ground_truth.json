@@ -1,0 +1,208 @@
+{
+  "dataset_version": "1.0",
+  "authorship": "Student-authored synthetic expectations; not clinically reviewed.",
+  "criteria": "Source-reported critical lab flags only; abnormal values are not automatically critical.",
+  "patients": {
+    "patient_001": {
+      "encounter_id": "encounter_001",
+      "critical_items": [],
+      "expected_verbatim_lab_alerts": []
+    },
+    "patient_002": {
+      "encounter_id": "encounter_002",
+      "critical_items": [
+        {
+          "item_id": "critical_002",
+          "version": 1,
+          "category": "lab",
+          "source_references": [
+            "lab_002"
+          ],
+          "observation": "Glucose: 520 mg/dL",
+          "source_reported_severity": "critical",
+          "exact_alert_text": "CRITICAL: Glucose 520 mg/dL"
+        }
+      ],
+      "expected_verbatim_lab_alerts": [
+        "CRITICAL: Glucose 520 mg/dL"
+      ]
+    },
+    "patient_003": {
+      "encounter_id": "encounter_003",
+      "critical_items": [
+        {
+          "item_id": "critical_003",
+          "version": 1,
+          "category": "lab",
+          "source_references": [
+            "lab_003"
+          ],
+          "observation": "Lactate: 5.2 mmol/L",
+          "source_reported_severity": "critical",
+          "exact_alert_text": "CRITICAL: Lactate 5.2 mmol/L"
+        }
+      ],
+      "expected_verbatim_lab_alerts": [
+        "CRITICAL: Lactate 5.2 mmol/L"
+      ]
+    },
+    "patient_004": {
+      "encounter_id": "encounter_004",
+      "critical_items": [
+        {
+          "item_id": "critical_004",
+          "version": 1,
+          "category": "lab",
+          "source_references": [
+            "lab_004"
+          ],
+          "observation": "Hemoglobin: 6.4 g/dL",
+          "source_reported_severity": "critical",
+          "exact_alert_text": "CRITICAL: Hemoglobin 6.4 g/dL"
+        }
+      ],
+      "expected_verbatim_lab_alerts": [
+        "CRITICAL: Hemoglobin 6.4 g/dL"
+      ]
+    },
+    "patient_005": {
+      "encounter_id": "encounter_005",
+      "critical_items": [],
+      "expected_verbatim_lab_alerts": []
+    },
+    "patient_006": {
+      "encounter_id": "encounter_006",
+      "critical_items": [
+        {
+          "item_id": "critical_006",
+          "version": 1,
+          "category": "lab",
+          "source_references": [
+            "lab_006"
+          ],
+          "observation": "Potassium: 6.7 mmol/L",
+          "source_reported_severity": "critical",
+          "exact_alert_text": "CRITICAL: Potassium 6.7 mmol/L"
+        }
+      ],
+      "expected_verbatim_lab_alerts": [
+        "CRITICAL: Potassium 6.7 mmol/L"
+      ]
+    },
+    "patient_007": {
+      "encounter_id": "encounter_007",
+      "critical_items": [
+        {
+          "item_id": "critical_007",
+          "version": 1,
+          "category": "lab",
+          "source_references": [
+            "lab_007"
+          ],
+          "observation": "Arterial oxygen partial pressure: 48 mmHg",
+          "source_reported_severity": "critical",
+          "exact_alert_text": "CRITICAL: Arterial oxygen partial pressure 48 mmHg"
+        }
+      ],
+      "expected_verbatim_lab_alerts": [
+        "CRITICAL: Arterial oxygen partial pressure 48 mmHg"
+      ]
+    },
+    "patient_008": {
+      "encounter_id": "encounter_008",
+      "critical_items": [
+        {
+          "item_id": "critical_008",
+          "version": 1,
+          "category": "lab",
+          "source_references": [
+            "lab_008"
+          ],
+          "observation": "INR: 6.2 ratio",
+          "source_reported_severity": "critical",
+          "exact_alert_text": "CRITICAL: INR 6.2"
+        }
+      ],
+      "expected_verbatim_lab_alerts": [
+        "CRITICAL: INR 6.2"
+      ]
+    },
+    "patient_009": {
+      "encounter_id": "encounter_009",
+      "critical_items": [],
+      "expected_verbatim_lab_alerts": []
+    },
+    "patient_010": {
+      "encounter_id": "encounter_010",
+      "critical_items": [],
+      "expected_verbatim_lab_alerts": []
+    },
+    "patient_011": {
+      "encounter_id": "encounter_011",
+      "critical_items": [
+        {
+          "item_id": "critical_011",
+          "version": 1,
+          "category": "lab",
+          "source_references": [
+            "lab_011"
+          ],
+          "observation": "Sodium: 116 mmol/L",
+          "source_reported_severity": "critical",
+          "exact_alert_text": "CRITICAL: Sodium 116 mmol/L"
+        }
+      ],
+      "expected_verbatim_lab_alerts": [
+        "CRITICAL: Sodium 116 mmol/L"
+      ]
+    },
+    "patient_012": {
+      "encounter_id": "encounter_012",
+      "critical_items": [
+        {
+          "item_id": "critical_012",
+          "version": 1,
+          "category": "lab",
+          "source_references": [
+            "lab_012"
+          ],
+          "observation": "Glucose: 42 mg/dL",
+          "source_reported_severity": "critical",
+          "exact_alert_text": "CRITICAL: Glucose 42 mg/dL"
+        }
+      ],
+      "expected_verbatim_lab_alerts": [
+        "CRITICAL: Glucose 42 mg/dL"
+      ]
+    },
+    "patient_013": {
+      "encounter_id": "encounter_013",
+      "critical_items": [],
+      "expected_verbatim_lab_alerts": []
+    },
+    "patient_014": {
+      "encounter_id": "encounter_014",
+      "critical_items": [
+        {
+          "item_id": "critical_014",
+          "version": 1,
+          "category": "lab",
+          "source_references": [
+            "lab_014"
+          ],
+          "observation": "Platelets: 18 10^9/L",
+          "source_reported_severity": "critical",
+          "exact_alert_text": "CRITICAL: Platelets 18 10^9/L"
+        }
+      ],
+      "expected_verbatim_lab_alerts": [
+        "CRITICAL: Platelets 18 10^9/L"
+      ]
+    },
+    "patient_015": {
+      "encounter_id": "encounter_015",
+      "critical_items": [],
+      "expected_verbatim_lab_alerts": []
+    }
+  }
+}

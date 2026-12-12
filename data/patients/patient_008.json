@@ -1,0 +1,60 @@
+{
+  "synthetic": true,
+  "patient_id": "patient_008",
+  "name": "Demo Patient 008",
+  "age": 48,
+  "encounter_id": "encounter_008",
+  "handoff_at": "2026-12-11T20:00:00+05:30",
+  "admission_reason": "Anticoagulation with bleeding",
+  "allergies": [],
+  "allergy_status": "Unknown; requires verification",
+  "labs": [
+    {
+      "id": "lab_008",
+      "test": "INR",
+      "value": 6.2,
+      "unit": "ratio",
+      "reported_flag": "critical",
+      "collected_at": "2026-12-11T16:00:00+05:30",
+      "alert_text": "CRITICAL: INR 6.2"
+    }
+  ],
+  "medications": [
+    {
+      "id": "medication_008",
+      "name": "Anticoagulant recorded",
+      "status": "active",
+      "last_administered_at": null
+    }
+  ],
+  "vitals": [
+    {
+      "id": "vitals_008_1",
+      "recorded_at": "2026-12-11T16:00:00+05:30",
+      "heart_rate_bpm": 80,
+      "oxygen_saturation_percent": 96,
+      "oxygen_support": "Room air"
+    },
+    {
+      "id": "vitals_008_2",
+      "recorded_at": "2026-12-11T19:00:00+05:30",
+      "heart_rate_bpm": 82,
+      "oxygen_saturation_percent": 97,
+      "oxygen_support": "Room air"
+    }
+  ],
+  "pending_orders": [
+    {
+      "id": "order_008",
+      "description": "Repeat coagulation panel",
+      "status": "pending",
+      "ordered_at": "2026-12-11T17:00:00+05:30"
+    },
+    {
+      "id": "order_008_completed",
+      "description": "Initial assessment",
+      "status": "completed",
+      "ordered_at": "2026-12-11T15:00:00+05:30"
+    }
+  ]
+}

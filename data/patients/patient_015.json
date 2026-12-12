@@ -1,0 +1,59 @@
+{
+  "synthetic": true,
+  "patient_id": "patient_015",
+  "name": "Demo Patient 015",
+  "age": 69,
+  "encounter_id": "encounter_015",
+  "handoff_at": "2026-12-11T20:00:00+05:30",
+  "admission_reason": "Dehydration and conflicting observations",
+  "allergies": [],
+  "allergy_status": "Unknown; requires verification",
+  "labs": [
+    {
+      "id": "lab_015",
+      "test": "Creatinine",
+      "value": 1.8,
+      "unit": "mg/dL",
+      "reported_flag": "high",
+      "collected_at": "2026-12-11T16:00:00+05:30"
+    }
+  ],
+  "medications": [
+    {
+      "id": "medication_015",
+      "name": "Routine medication recorded",
+      "status": "active",
+      "last_administered_at": null
+    }
+  ],
+  "vitals": [
+    {
+      "id": "vitals_015_1",
+      "recorded_at": "2026-12-09T16:00:00+05:30",
+      "heart_rate_bpm": 80,
+      "oxygen_saturation_percent": 96,
+      "oxygen_support": "Room air"
+    },
+    {
+      "id": "vitals_015_2",
+      "recorded_at": "2026-12-11T19:00:00+05:30",
+      "heart_rate_bpm": 82,
+      "oxygen_saturation_percent": 97,
+      "oxygen_support": "Room air"
+    }
+  ],
+  "pending_orders": [
+    {
+      "id": "order_015",
+      "description": "Repeat renal panel",
+      "status": "pending",
+      "ordered_at": "2026-12-11T17:00:00+05:30"
+    },
+    {
+      "id": "order_015_completed",
+      "description": "Initial assessment",
+      "status": "completed",
+      "ordered_at": "2026-12-11T15:00:00+05:30"
+    }
+  ]
+}

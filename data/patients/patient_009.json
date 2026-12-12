@@ -1,0 +1,59 @@
+{
+  "synthetic": true,
+  "patient_id": "patient_009",
+  "name": "Demo Patient 009",
+  "age": 51,
+  "encounter_id": "encounter_009",
+  "handoff_at": "2026-12-11T20:00:00+05:30",
+  "admission_reason": "Stable floor observation",
+  "allergies": [],
+  "allergy_status": "Unknown; requires verification",
+  "labs": [
+    {
+      "id": "lab_009",
+      "test": "Sodium",
+      "value": 139,
+      "unit": "mmol/L",
+      "reported_flag": "normal",
+      "collected_at": "2026-12-11T16:00:00+05:30"
+    }
+  ],
+  "medications": [
+    {
+      "id": "medication_009",
+      "name": "Routine medication recorded",
+      "status": "active",
+      "last_administered_at": null
+    }
+  ],
+  "vitals": [
+    {
+      "id": "vitals_009_1",
+      "recorded_at": "2026-12-11T16:00:00+05:30",
+      "heart_rate_bpm": 80,
+      "oxygen_saturation_percent": 96,
+      "oxygen_support": "Room air"
+    },
+    {
+      "id": "vitals_009_2",
+      "recorded_at": "2026-12-11T19:00:00+05:30",
+      "heart_rate_bpm": 82,
+      "oxygen_saturation_percent": 97,
+      "oxygen_support": "Room air"
+    }
+  ],
+  "pending_orders": [
+    {
+      "id": "order_009",
+      "description": "Physical therapy assessment",
+      "status": "pending",
+      "ordered_at": "2026-12-11T17:00:00+05:30"
+    },
+    {
+      "id": "order_009_completed",
+      "description": "Initial assessment",
+      "status": "completed",
+      "ordered_at": "2026-12-11T15:00:00+05:30"
+    }
+  ]
+}

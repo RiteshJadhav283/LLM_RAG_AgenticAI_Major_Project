@@ -1,0 +1,12 @@
+SYNTHETIC EDUCATIONAL RECORD — all details are fictional.
+Note ID: note_001
+Patient ID: patient_001
+Encounter ID: encounter_001
+Recorded at: 2026-12-11T19:15:00+05:30
+
+Patient admitted for evaluation of fever and cough.
+Patient reports feeling more tired this evening.
+Chest X-ray report remains pending at the time of this note.
+Allergy history has not yet been verified.
+
+This note does not establish a diagnosis or recommend treatment.

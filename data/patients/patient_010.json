@@ -1,0 +1,59 @@
+{
+  "synthetic": true,
+  "patient_id": "patient_010",
+  "name": "Demo Patient 010",
+  "age": 54,
+  "encounter_id": "encounter_010",
+  "handoff_at": "2026-12-11T20:00:00+05:30",
+  "admission_reason": "Stable recovery after surgery",
+  "allergies": [],
+  "allergy_status": "Unknown; requires verification",
+  "labs": [
+    {
+      "id": "lab_010",
+      "test": "Hemoglobin",
+      "value": 11.2,
+      "unit": "g/dL",
+      "reported_flag": "low",
+      "collected_at": "2026-12-11T16:00:00+05:30"
+    }
+  ],
+  "medications": [
+    {
+      "id": "medication_010",
+      "name": "Analgesic recorded",
+      "status": "active",
+      "last_administered_at": null
+    }
+  ],
+  "vitals": [
+    {
+      "id": "vitals_010_1",
+      "recorded_at": "2026-12-11T16:00:00+05:30",
+      "heart_rate_bpm": 80,
+      "oxygen_saturation_percent": 96,
+      "oxygen_support": "Room air"
+    },
+    {
+      "id": "vitals_010_2",
+      "recorded_at": "2026-12-11T19:00:00+05:30",
+      "heart_rate_bpm": 82,
+      "oxygen_saturation_percent": 97,
+      "oxygen_support": "Room air"
+    }
+  ],
+  "pending_orders": [
+    {
+      "id": "order_010",
+      "description": "Discharge planning review",
+      "status": "pending",
+      "ordered_at": "2026-12-11T17:00:00+05:30"
+    },
+    {
+      "id": "order_010_completed",
+      "description": "Initial assessment",
+      "status": "completed",
+      "ordered_at": "2026-12-11T15:00:00+05:30"
+    }
+  ]
+}

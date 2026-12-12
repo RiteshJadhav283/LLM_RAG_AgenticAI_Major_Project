@@ -1,0 +1,60 @@
+{
+  "synthetic": true,
+  "patient_id": "patient_002",
+  "name": "Demo Patient 002",
+  "age": 30,
+  "encounter_id": "encounter_002",
+  "handoff_at": "2026-12-11T20:00:00+05:30",
+  "admission_reason": "Diabetic ketoacidosis",
+  "allergies": [],
+  "allergy_status": "Unknown; requires verification",
+  "labs": [
+    {
+      "id": "lab_002",
+      "test": "Glucose",
+      "value": 520,
+      "unit": "mg/dL",
+      "reported_flag": "critical",
+      "collected_at": "2026-12-11T16:00:00+05:30",
+      "alert_text": "CRITICAL: Glucose 520 mg/dL"
+    }
+  ],
+  "medications": [
+    {
+      "id": "medication_002",
+      "name": "Insulin infusion recorded",
+      "status": "active",
+      "last_administered_at": null
+    }
+  ],
+  "vitals": [
+    {
+      "id": "vitals_002_1",
+      "recorded_at": "2026-12-11T16:00:00+05:30",
+      "heart_rate_bpm": 80,
+      "oxygen_saturation_percent": 96,
+      "oxygen_support": "Room air"
+    },
+    {
+      "id": "vitals_002_2",
+      "recorded_at": "2026-12-11T19:00:00+05:30",
+      "heart_rate_bpm": 82,
+      "oxygen_saturation_percent": 97,
+      "oxygen_support": "Room air"
+    }
+  ],
+  "pending_orders": [
+    {
+      "id": "order_002",
+      "description": "Repeat metabolic panel",
+      "status": "pending",
+      "ordered_at": "2026-12-11T17:00:00+05:30"
+    },
+    {
+      "id": "order_002_completed",
+      "description": "Initial assessment",
+      "status": "completed",
+      "ordered_at": "2026-12-11T15:00:00+05:30"
+    }
+  ]
+}

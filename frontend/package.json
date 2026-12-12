@@ -1,0 +1,7 @@
+{
+  "name": "shiftcare-frontend",
+  "version": "1.0.0",
+  "private": true,
+  "description": "ShiftCare clinical handoff frontend demo",
+  "scripts": { "dev": "node server.mjs", "start": "node server.mjs", "check": "node --check app.js && node --check server.mjs" }
+}
