@@ -1,7 +1,7 @@
 {
   "synthetic": true,
   "patient_id": "patient_007",
-  "name": "Demo Patient 007",
+  "name": "Meera Iyer",
   "age": 45,
   "encounter_id": "encounter_007",
   "handoff_at": "2026-12-11T20:00:00+05:30",
@@ -22,7 +22,7 @@
   "medications": [
     {
       "id": "medication_007",
-      "name": "Bronchodilator recorded",
+      "name": "Albuterol-Ipratropium 2.5/0.5 mg Neb q4h",
       "status": "active",
       "last_administered_at": null
     }
@@ -56,5 +56,13 @@
       "status": "completed",
       "ordered_at": "2026-12-11T15:00:00+05:30"
     }
-  ]
+  ],
+  "dob": "1981-09-07",
+  "sex": "F",
+  "mrn": "MRN-408248",
+  "room_bed": "ICU-211",
+  "unit": "Medical ICU",
+  "attending_md": "Dr. Rohan Deshpande, MD",
+  "code_status": "Full Code",
+  "isolation_precautions": "Droplet"
 }

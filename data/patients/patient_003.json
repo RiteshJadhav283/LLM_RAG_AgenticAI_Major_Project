@@ -1,7 +1,7 @@
 {
   "synthetic": true,
   "patient_id": "patient_003",
-  "name": "Demo Patient 003",
+  "name": "Priya Nair",
   "age": 33,
   "encounter_id": "encounter_003",
   "handoff_at": "2026-12-11T20:00:00+05:30",
@@ -22,7 +22,7 @@
   "medications": [
     {
       "id": "medication_003",
-      "name": "Antimicrobial therapy recorded",
+      "name": "Piperacillin-Tazobactam 4.5 g IV q6h",
       "status": "active",
       "last_administered_at": null
     }
@@ -56,5 +56,13 @@
       "status": "completed",
       "ordered_at": "2026-12-11T15:00:00+05:30"
     }
-  ]
+  ],
+  "dob": "1993-01-25",
+  "sex": "F",
+  "mrn": "MRN-408224",
+  "room_bed": "ICU-208",
+  "unit": "Medical ICU",
+  "attending_md": "Dr. Rohan Deshpande, MD",
+  "code_status": "Full Code",
+  "isolation_precautions": "Standard"
 }

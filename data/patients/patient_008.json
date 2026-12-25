@@ -1,7 +1,7 @@
 {
   "synthetic": true,
   "patient_id": "patient_008",
-  "name": "Demo Patient 008",
+  "name": "Suresh Reddy",
   "age": 48,
   "encounter_id": "encounter_008",
   "handoff_at": "2026-12-11T20:00:00+05:30",
@@ -22,7 +22,7 @@
   "medications": [
     {
       "id": "medication_008",
-      "name": "Anticoagulant recorded",
+      "name": "Warfarin 5 mg PO (Hold pending INR)",
       "status": "active",
       "last_administered_at": null
     }
@@ -56,5 +56,13 @@
       "status": "completed",
       "ordered_at": "2026-12-11T15:00:00+05:30"
     }
-  ]
+  ],
+  "dob": "1978-12-16",
+  "sex": "M",
+  "mrn": "MRN-408253",
+  "room_bed": "3A-310",
+  "unit": "Step-Down 3A",
+  "attending_md": "Dr. Sneha Kulkarni, MD",
+  "code_status": "DNR / DNI",
+  "isolation_precautions": "Standard"
 }

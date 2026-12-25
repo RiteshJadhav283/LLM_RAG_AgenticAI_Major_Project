@@ -1,7 +1,7 @@
 {
   "synthetic": true,
   "patient_id": "patient_001",
-  "name": "Demo Patient One",
+  "name": "Aarav Sharma",
   "age": 58,
   "encounter_id": "encounter_001",
   "handoff_at": "2026-12-11T20:00:00+05:30",
@@ -14,7 +14,10 @@
       "test": "White blood cell count",
       "value": 14.2,
       "unit": "10^9/L",
-      "reference_range": { "low": 4.0, "high": 11.0 },
+      "reference_range": {
+        "low": 4.0,
+        "high": 11.0
+      },
       "reported_flag": "high",
       "collected_at": "2026-12-11T16:00:00+05:30"
     }
@@ -22,7 +25,7 @@
   "medications": [
     {
       "id": "medication_001",
-      "name": "Medication A (fictional)",
+      "name": "Azithromycin 500 mg IV q24h",
       "status": "active",
       "last_administered_at": "2026-12-11T18:00:00+05:30"
     }
@@ -52,5 +55,13 @@
       "status": "pending",
       "ordered_at": "2026-12-11T17:00:00+05:30"
     }
-  ]
+  ],
+  "dob": "1968-04-12",
+  "sex": "F",
+  "mrn": "MRN-408211",
+  "room_bed": "4B-101",
+  "unit": "Med-Surg 4B",
+  "attending_md": "Dr. Aditya Patel, MD",
+  "code_status": "Full Code",
+  "isolation_precautions": "Droplet"
 }

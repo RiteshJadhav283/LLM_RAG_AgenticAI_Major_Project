@@ -1,7 +1,7 @@
 {
   "synthetic": true,
   "patient_id": "patient_002",
-  "name": "Demo Patient 002",
+  "name": "Ananya Deshmukh",
   "age": 30,
   "encounter_id": "encounter_002",
   "handoff_at": "2026-12-11T20:00:00+05:30",
@@ -22,7 +22,7 @@
   "medications": [
     {
       "id": "medication_002",
-      "name": "Insulin infusion recorded",
+      "name": "Regular Insulin IV 5 units/hr",
       "status": "active",
       "last_administered_at": null
     }
@@ -56,5 +56,13 @@
       "status": "completed",
       "ordered_at": "2026-12-11T15:00:00+05:30"
     }
-  ]
+  ],
+  "dob": "1996-08-19",
+  "sex": "M",
+  "mrn": "MRN-408219",
+  "room_bed": "ICU-204",
+  "unit": "Medical ICU",
+  "attending_md": "Dr. Rohan Deshpande, MD",
+  "code_status": "Full Code",
+  "isolation_precautions": "Standard"
 }

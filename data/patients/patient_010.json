@@ -1,7 +1,7 @@
 {
   "synthetic": true,
   "patient_id": "patient_010",
-  "name": "Demo Patient 010",
+  "name": "Arjun Verma",
   "age": 54,
   "encounter_id": "encounter_010",
   "handoff_at": "2026-12-11T20:00:00+05:30",
@@ -21,7 +21,7 @@
   "medications": [
     {
       "id": "medication_010",
-      "name": "Analgesic recorded",
+      "name": "Ketorolac 15 mg IV q6h PRN",
       "status": "active",
       "last_administered_at": null
     }
@@ -55,5 +55,13 @@
       "status": "completed",
       "ordered_at": "2026-12-11T15:00:00+05:30"
     }
-  ]
+  ],
+  "dob": "1972-02-08",
+  "sex": "M",
+  "mrn": "MRN-408267",
+  "room_bed": "4B-112",
+  "unit": "Med-Surg 4B",
+  "attending_md": "Dr. Sneha Kulkarni, MD",
+  "code_status": "Full Code",
+  "isolation_precautions": "Standard"
 }

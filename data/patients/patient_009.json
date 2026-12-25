@@ -1,7 +1,7 @@
 {
   "synthetic": true,
   "patient_id": "patient_009",
-  "name": "Demo Patient 009",
+  "name": "Sunita Patil",
   "age": 51,
   "encounter_id": "encounter_009",
   "handoff_at": "2026-12-11T20:00:00+05:30",
@@ -21,7 +21,7 @@
   "medications": [
     {
       "id": "medication_009",
-      "name": "Routine medication recorded",
+      "name": "Lisinopril 10 mg PO daily",
       "status": "active",
       "last_administered_at": null
     }
@@ -55,5 +55,13 @@
       "status": "completed",
       "ordered_at": "2026-12-11T15:00:00+05:30"
     }
-  ]
+  ],
+  "dob": "1975-05-22",
+  "sex": "F",
+  "mrn": "MRN-408260",
+  "room_bed": "4B-109",
+  "unit": "Med-Surg 4B",
+  "attending_md": "Dr. Aditya Patel, MD",
+  "code_status": "Full Code",
+  "isolation_precautions": "Standard"
 }

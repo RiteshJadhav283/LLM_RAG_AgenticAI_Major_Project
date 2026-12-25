@@ -21,17 +21,58 @@ def style():
     st.html(Path(__file__).with_name("workspace.css"))
 
 
-def masthead():
-    st.html('<div class="sc-brand"><span class="sc-mark" aria-hidden="true">✚</span>'
-            '<b>ShiftCare</b><span class="sc-brand-detail">Clinical handoff</span></div>')
+def masthead(nurse: dict | None = None):
+    nurse_html = ""
+    if nurse:
+        nurse_html = (
+            f'<span class="sc-nurse-pill">● {safe(nurse["display_name"])} '
+            f'· {safe(nurse["badge_id"])}</span>'
+        )
+    st.html(
+        f'<div class="sc-topbar"><div class="sc-brand"><span class="sc-mark" aria-hidden="true">✚</span>'
+        f'<b>ShiftCare</b><span class="sc-brand-detail">Hospital Clinical Handoff</span></div>'
+        f'<div>{nurse_html}</div></div>'
+    )
+
+
+from src.document import safety_banner_fields
 
 
 def identity(patient):
-    st.html(f"""<header class="sc-identity"><div class="sc-meta">Synthetic encounter
-            <span> / </span>{safe(patient['encounter_id'])}</div>
-            <h1>{safe(patient['name'])}</h1>
-            <p>{safe(patient['age'])} years <span>·</span> {safe(patient['admission_reason'])}</p>
+    b = safety_banner_fields(patient)
+    code_cls = "sc-badge-warn" if "DNR" in str(b["code_status"]).upper() or "Unverified" in str(b["code_status"]) else "sc-badge-ok"
+    allergy_cls = "sc-badge-danger" if "unknown" in str(b["allergy_status"]).lower() else "sc-badge"
+    iso_cls = "sc-badge-warn" if str(b["isolation_precautions"]) != "Standard" else "sc-badge"
+    st.html(f"""<header class="sc-identity"><div class="sc-meta">
+            <b>{safe(b['unit'])}</b> <span>·</span> Bed {safe(b['room_bed'])}
+            <span>·</span> MRN {safe(b['mrn'])} <span>·</span> DOB {safe(b['dob'])} ({safe(b['sex'])})
+            <span>·</span> Attending: {safe(b['attending_md'])}
+            </div>
+            <h1>{safe(b['name'])}</h1>
+            <p>{safe(b['age'])} yrs <span>·</span> {safe(patient['admission_reason'])}
+            <span>·</span> Encounter {safe(b['encounter_id'])}</p>
+            <div class="sc-safety-strip">
+            <span class="sc-badge {code_cls}">Code Status: {safe(b['code_status'])}</span>
+            <span class="sc-badge {allergy_cls}">Allergies: {safe(b['allergy_status'])}</span>
+            <span class="sc-badge {iso_cls}">Isolation: {safe(b['isolation_precautions'])}</span>
+            </div>
             </header>""")
+
+
+def sbar_cards(sbar: dict | None):
+    if not sbar:
+        return
+    sev = sbar.get("illness_severity", "Watcher")
+    sev_cls = "sc-badge-danger" if sev == "Unstable" else ("sc-badge-warn" if sev == "Watcher" else "sc-badge-ok")
+    st.html(
+        f'<div style="margin:.6rem 0 .2rem;"><span class="sc-badge {sev_cls}">Acuity / Severity: {safe(sev)}</span></div>'
+        f'<div class="sc-sbar-grid">'
+        f'<div class="sc-sbar-card"><h4>S · Situation</h4><p>{safe(sbar.get("situation"))}</p></div>'
+        f'<div class="sc-sbar-card"><h4>B · Background</h4><p>{safe(sbar.get("background"))}</p></div>'
+        f'<div class="sc-sbar-card"><h4>A · Assessment</h4><p>{safe(sbar.get("assessment"))}</p></div>'
+        f'<div class="sc-sbar-card"><h4>R · Recommendation</h4><p>{safe(sbar.get("recommendation"))}</p></div>'
+        f'</div>'
+    )
 
 
 def _narrative_blocks(narrative):

@@ -1,7 +1,7 @@
 {
   "synthetic": true,
   "patient_id": "patient_004",
-  "name": "Demo Patient 004",
+  "name": "Rohan Kulkarni",
   "age": 36,
   "encounter_id": "encounter_004",
   "handoff_at": "2026-12-11T20:00:00+05:30",
@@ -22,7 +22,7 @@
   "medications": [
     {
       "id": "medication_004",
-      "name": "Analgesic recorded",
+      "name": "Acetaminophen 650 mg PO q6h PRN",
       "status": "active",
       "last_administered_at": null
     }
@@ -56,5 +56,13 @@
       "status": "completed",
       "ordered_at": "2026-12-11T15:00:00+05:30"
     }
-  ]
+  ],
+  "dob": "1990-11-03",
+  "sex": "M",
+  "mrn": "MRN-408230",
+  "room_bed": "3A-302",
+  "unit": "Step-Down 3A",
+  "attending_md": "Dr. Sneha Kulkarni, MD",
+  "code_status": "Full Code",
+  "isolation_precautions": "Standard"
 }
