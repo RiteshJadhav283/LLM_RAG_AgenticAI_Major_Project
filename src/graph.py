@@ -6,15 +6,17 @@ import uuid
 from datetime import datetime, timezone
 from typing import TypedDict
 
-from langgraph.graph import StateGraph, START, END
 from langgraph.checkpoint.memory import MemorySaver
+from langgraph.graph import StateGraph, START, END
 from langgraph.types import interrupt
+from src.checkpoint import SQLiteCheckpointSaver
 from src.retrieval import load_snapshot
 from src.document import render_document, factual_summary, findings, followup_lines
-from src.drafting import generate_narrative
+from src.drafting import PROMPT_VERSION, generate_narrative_with_resilience
 from src.audit import append_audit_entry
-from src.guardrails import DRAFT_HEADER, validate_guardrails
+from src.guardrails import DRAFT_HEADER, RULESET_VERSION, validate_guardrails
 from src.schemas import AuditEntry, CriticalItem, HandoffDoc, PendingItem
+from src.telemetry import inc, observe_latency
 
 
 class HandoffState(TypedDict, total=False):
@@ -74,16 +76,52 @@ def extract_vitals(state: HandoffState) -> dict:
 def draft_summary(state: HandoffState) -> dict:
     snapshot = state["snapshot"]
     mode = state.get("mode") or ("template" if os.getenv("SHIFTCARE_OFFLINE") == "1" else "ollama")
+    required_followups = followup_lines(snapshot)
     if mode == "template":
         narrative = factual_summary(snapshot)
-        model = "fixed template"
+        model_metadata = {
+            "model": "fixed template",
+            "generation": "template",
+            "fallback_reason": None,
+            "prompt_version": PROMPT_VERSION,
+            "guardrail_ruleset": RULESET_VERSION,
+        }
     else:
-        model = "llama3.2:3b"
-        narrative = generate_narrative(snapshot)
+        def _validate_candidate(candidate_narrative: str) -> tuple[bool, str]:
+            candidate_doc = render_document(state, candidate_narrative)
+            res = validate_guardrails(
+                candidate_doc,
+                snapshot["labs"],
+                required_followups=required_followups,
+                snapshot=snapshot,
+            )
+            if res.passed:
+                return True, ""
+            reasons = (
+                res.missing_alerts
+                + res.missing_followups
+                + res.invalid_citations
+                + res.numeric_drift_issues
+                + res.negation_conflicts
+                + res.medication_advice_matches
+            )
+            return False, "; ".join(reasons) or "Draft failed guardrail validation."
+
+        generated = generate_narrative_with_resilience(snapshot, validator_fn=_validate_candidate)
+        narrative = generated["narrative"]
+        model_metadata = generated["model_metadata"]
+        if model_metadata.get("generation") == "template_fallback":
+            inc("shiftcare_llm_fallback_total")
+        if model_metadata.get("latency_ms"):
+            observe_latency(float(model_metadata["latency_ms"]))
+
     draft = render_document(state, narrative)
-    if not narrative or not validate_guardrails(draft, snapshot["labs"], required_followups=followup_lines(snapshot)).passed:
+    res = validate_guardrails(draft, snapshot["labs"], required_followups=required_followups, snapshot=snapshot)
+    if not narrative or not res.passed:
+        inc("shiftcare_guardrail_failures_total", {"stage": "draft"})
         raise ValueError("Draft did not pass validation. Inspect records and regenerate.")
-    return {"narrative": narrative, "draft": draft, "model_metadata": {"model": model, "generation": mode}}
+    inc("shiftcare_drafts_created_total", {"generation": model_metadata.get("generation", mode)})
+    return {"narrative": narrative, "draft": draft, "model_metadata": model_metadata}
 
 
 def critical_item_review(state: HandoffState) -> dict:
@@ -108,7 +146,8 @@ def critical_item_review(state: HandoffState) -> dict:
 def verify_guardrails(state: HandoffState) -> dict:
     snapshot = state['snapshot']
     return {'guardrails': validate_guardrails(state['draft'], snapshot['labs'],
-                                            required_followups=followup_lines(snapshot)).model_dump()}
+                                            required_followups=followup_lines(snapshot),
+                                            snapshot=snapshot).model_dump()}
 
 
 def final_handoff(state: HandoffState) -> dict:
@@ -148,4 +187,6 @@ def build_graph(checkpointer=None, *, resume_review=False):
     graph.add_edge('critical_item_review', 'verify_guardrails')
     graph.add_edge('verify_guardrails', 'final_handoff')
     graph.add_edge('final_handoff', END)
-    return graph.compile(checkpointer=checkpointer if checkpointer is not None else MemorySaver())
+    if checkpointer is None:
+        checkpointer = SQLiteCheckpointSaver() if os.getenv("SHIFTCARE_DB") else MemorySaver()
+    return graph.compile(checkpointer=checkpointer)

@@ -1,5 +1,6 @@
 """MCP transport used by the application and its evaluation runner."""
 import asyncio
+import concurrent.futures
 import json
 import sys
 from pathlib import Path
@@ -31,7 +32,14 @@ def load_snapshot(patient_id: str, encounter_id: str) -> dict:
         return await asyncio.gather(
             request("mcp_servers.ehr_server", "read_encounter", args),
             request("mcp_servers.notes_server", "read_encounter_notes", args))
-    record, notes = asyncio.run(read())
+
+    try:
+        asyncio.get_running_loop()
+    except RuntimeError:
+        record, notes = asyncio.run(read())
+    else:
+        with concurrent.futures.ThreadPoolExecutor(max_workers=1) as pool:
+            record, notes = pool.submit(asyncio.run, read()).result()
     return {"demographics": {k:v for k,v in record.items() if k not in ("labs","medications","vitals","pending_orders")},
             "notes": notes["notes"], "labs": lookup_labs.invoke({"record":record}), "vitals": analyze_vital_trends.invoke({"record":record}),
             "medications": read_medications.invoke({"record":record}),

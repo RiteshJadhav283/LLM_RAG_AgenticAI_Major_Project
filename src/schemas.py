@@ -38,6 +38,30 @@ class PendingItem(StrictModel):
     owner: str | None = None
 
 
+class SBARNarrative(StrictModel):
+    illness_severity: Literal["Stable", "Watcher", "Unstable"] = "Watcher"
+    situation: str = Field(min_length=1)
+    background: str = Field(min_length=1)
+    assessment: str = Field(min_length=1)
+    recommendation: str = Field(min_length=1)
+
+
+class EscalationRecord(StrictModel):
+    item_id: str = Field(min_length=1)
+    notified_provider: str = Field(min_length=1)
+    notification_method: Literal["Phone", "Page", "In-Person", "EHR Secure Chat", "Previously Aware"]
+    notified_at: AwareDatetime
+    read_back_confirmed: bool
+    notes: str | None = None
+
+
+class ClarificationEntry(StrictModel):
+    author: str = Field(min_length=1)
+    role: Literal["outgoing_rn", "incoming_rn", "charge_rn"]
+    message: str = Field(min_length=1)
+    created_at: AwareDatetime
+
+
 class HandoffDoc(StrictModel):
     handoff_id: str = Field(min_length=1)
     version: int = Field(ge=1)
@@ -53,6 +77,16 @@ class HandoffDoc(StrictModel):
     acknowledged_item_ids: list[str]
     model_metadata: dict[str, str | None]
     prompt_metadata: dict[str, str | None]
+    mrn: str | None = None
+    code_status: str = "Unverified"
+    isolation_precautions: str = "Standard"
+    sbar: SBARNarrative | None = None
+    handoff_lifecycle: Literal[
+        "draft", "pending_acceptance", "clarification_requested", "accepted", "superseded"
+    ] = "draft"
+    outgoing_rn: str | None = None
+    incoming_rn: str | None = None
+    escalations: list[EscalationRecord] = Field(default_factory=list)
 
 
 class AuditEntry(StrictModel):
