@@ -26,4 +26,17 @@ def example_draft(saved_draft: str, labs: list[dict], case: str,
             raise ValueError("This encounter has no pending order to change.")
         source_ref = pending.rsplit(" [", 1)[-1]
         return saved_draft.replace(pending, "Pending: Blood test report [" + source_ref)
+    if case == "Fabricated citation":
+        return saved_draft + "\n\nFollow-up lab [lab_999] noted."
+    if case == "Numeric value drift":
+        crit = next((lab for lab in labs if str(lab.get("reported_flag", "")).lower() == "critical"), None)
+        if crit is None:
+            raise ValueError("This encounter has no critical lab for numeric drift testing.")
+        wrong_val = round(float(crit["value"]) + 100, 2)
+        return saved_draft + f"\n\n{crit['test']}: {wrong_val} {crit['unit']} [{crit['id']}]"
+    if case == "Negated critical alert":
+        crit = next((lab for lab in labs if str(lab.get("reported_flag", "")).lower() == "critical"), None)
+        if crit is None:
+            raise ValueError("This encounter has no critical lab for negation testing.")
+        return saved_draft + f"\n\n{crit['test']} [{crit['id']}] is normal."
     raise ValueError("Unknown guardrail test case")

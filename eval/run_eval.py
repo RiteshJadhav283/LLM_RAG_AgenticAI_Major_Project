@@ -23,6 +23,7 @@ def main():
     args = parser.parse_args()
     truth = json.loads((ROOT/"data/eval/ground_truth.json").read_text())
     hits = expected_count = predicted_count = exact = alert_count = passed = 0
+    citation_ok = numeric_ok = negation_ok = 0
     with tempfile.TemporaryDirectory() as tmp:
         os.environ["SHIFTCARE_DB"] = str(Path(tmp)/"evaluation.db")
         for pid, case in truth["patients"].items():
@@ -43,15 +44,33 @@ def main():
                 final = saved["handoff"]["narrative"]
                 preserved = sum(alert in state["draft"] and alert in final for alert in alerts)
                 exact += preserved
-                ok = expected == actual and preserved == len(alerts) and validate_guardrails(
-                    final, state["labs"], required_followups=followup_lines(state["snapshot"]), finalized=True).passed
+                g = validate_guardrails(
+                    final,
+                    state["labs"],
+                    required_followups=followup_lines(state["snapshot"]),
+                    finalized=True,
+                    snapshot=state["snapshot"],
+                )
+                citation_ok += int(g.citation_integrity_passed)
+                numeric_ok += int(g.numeric_drift_passed)
+                negation_ok += int(g.negation_conflict_passed)
+                ok = expected == actual and preserved == len(alerts) and g.passed
                 passed += int(ok)
                 print(f"{pid} {'PASS' if ok else 'FAIL'}  missing={sorted(expected-actual)} extra={sorted(actual-expected)}")
             except Exception as exc:
                 print(f"{pid} ERROR {exc}")
         service.audit()
-    print(f"{args.mode}: {passed}/{len(truth['patients'])} cases; critical lab recall {percentage(hits,expected_count)}, precision {percentage(hits,predicted_count)}, verbatim alerts {percentage(exact,alert_count)}")
-    return int(passed != len(truth["patients"]))
+    total_cases = len(truth["patients"])
+    print(
+        f"{args.mode}: {passed}/{total_cases} cases; "
+        f"critical lab recall {percentage(hits,expected_count)}, "
+        f"precision {percentage(hits,predicted_count)}, "
+        f"verbatim alerts {percentage(exact,alert_count)}, "
+        f"citation integrity {percentage(citation_ok,total_cases)}, "
+        f"numeric fidelity {percentage(numeric_ok,total_cases)}, "
+        f"negation guard {percentage(negation_ok,total_cases)}"
+    )
+    return int(passed != total_cases)
 
 
 if __name__ == "__main__":
