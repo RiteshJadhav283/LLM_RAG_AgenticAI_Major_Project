@@ -7,6 +7,45 @@ It reads a patient's chart (labs, vitals, medications, pending orders, and progr
 
 ---
 
+## How ShiftCare Works (Architecture)
+
+```mermaid
+flowchart LR
+    Nurse["Nurse (Streamlit UI / REST API)"] --> Graph["LangGraph Workflow"]
+    Graph --> EHR["EHR MCP Server (Patient JSON)"]
+    Graph --> Notes["Notes MCP Server (Progress Notes)"]
+    EHR --> Extract["Parallel Extractors: Labs, Meds, Vitals"]
+    Notes --> Extract
+    Extract --> Draft["Draft Generator (Ollama llama3.2:3b or Template Fallback)"]
+    Draft --> Guard["Safety Guardrails (Alerts, Citations, Numeric Drift, Injection)"]
+    Guard --> Review["Human-in-the-Loop Nurse Review"]
+    Review --> DB["SQLite + Hash-Chained Audit Log"]
+    Review --> Export["Searchable PDF & FHIR R4 Export"]
+```
+
+---
+
+## Nurse Sign-Off Flow
+
+```mermaid
+sequenceDiagram
+    participant OutRN as Outgoing Nurse
+    participant App as ShiftCare + Guardrails
+    participant InRN as Incoming Nurse
+    participant Audit as Audit Log (SQLite)
+
+    OutRN->>App: Create handoff draft
+    App->>App: Run citation, numeric, and alert checks
+    App-->>OutRN: Show draft + flagged items
+    OutRN->>App: Acknowledge items & sign off
+    App->>App: Verify EHR snapshot freshness
+    App-->>InRN: Handoff pending co-sign
+    InRN->>App: Review & accept handoff
+    App->>Audit: Record hash-chained event
+```
+
+---
+
 ## Why This Project Matters
 
 During shift change, nurses have only a few minutes to pass critical patient details to the next nurse. Missing a critical lab result, allergy, or pending test can lead to serious errors.
