@@ -6,3 +6,4 @@ runtime/
 data/audit_log.jsonl
 .DS_Store
 dist/
+.env
